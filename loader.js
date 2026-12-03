@@ -141,13 +141,13 @@
         ${staff ? '<button type="button" id="hDash" class="pri">Dashboard</button>' : ''}<button type="button" id="hOut">Keluar</button></header>
       <div class="lv-grid">${sims.map(s => `<button type="button" class="lv-card${s.open ? '' : ' off'}" data-sim="${esc(s.id)}" ${s.open ? '' : 'aria-disabled="true"'}>
         <span class="lv-img">${s.gambar ? `<img src="${esc(s.gambar)}" alt="" loading="lazy">` : (s.open ? `<span class="lv-ph">${esc(s.nama.slice(0, 1))}</span>` : '<span class="lv-ph"></span>')}${s.open ? '' : `<span class="lv-lock"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="#fff" stroke-width="2"/><rect x="5" y="11" width="14" height="10" rx="2" fill="#fff"/></svg></span>`}</span>
-        <span class="lv-body"><b>${esc(s.nama)}</b><span>${esc(s.ket)}</span><em>${s.open ? 'Masuk' : s.segera ? 'Segera hadir' : (staff ? 'Bukan simulator Anda' : 'Ditutup oleh dosen')}</em></span></button>`).join('')}</div>
+        <span class="lv-body"><b>${esc(s.nama)}</b>${s.tampil && s.tampil !== 'TAMPIL' ? `<span class="lv-hid">${s.tampil === 'SEMBUNYI' ? '👁‍🗨 Tersembunyi dari mahasiswa' : '👁‍🗨 Muncul untuk mahasiswa setelah lulus ' + esc(s.syaratNama || '')}</span>` : ''}<span>${esc(s.ket)}</span><em>${s.open ? 'Masuk' : s.segera ? 'Segera hadir' : s.syarat ? '🔒 Selesaikan ' + esc(s.syarat) + ' dulu' : (staff ? 'Bukan simulator Anda' : 'Ditutup oleh dosen')}</em></span></button>`).join('')}</div>
       <p class="gnote" id="hMsg" role="status"></p></div>`;
     $('#hOut').addEventListener('click', () => API.logout());
     $('#hDash') && $('#hDash').addEventListener('click', () => API.toDashboard());
     document.querySelectorAll('[data-sim]').forEach(b => b.addEventListener('click', () => {
       const s = sims.find(x => x.id === b.dataset.sim);
-      if (!s.open) { $('#hMsg').textContent = s.segera ? `Simulator ${s.nama} sedang disiapkan.` : `Simulator ${s.nama} belum dibuka untuk kelas Anda.`; return; }
+      if (!s.open) { $('#hMsg').textContent = s.segera ? `Simulator ${s.nama} sedang disiapkan.` : s.syarat ? `Simulator ${s.nama} terbuka setelah Anda menyelesaikan semua latihan ${s.syarat}.` : `Simulator ${s.nama} belum dibuka untuk kelas Anda.`; return; }
       API.openSim(s.id);
     }));
     show('home');

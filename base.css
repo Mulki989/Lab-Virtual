@@ -51,6 +51,7 @@ button:disabled{opacity:.45;cursor:default}
 .lv-img img{width:100%;height:100%;object-fit:cover;display:block}
 .lv-ph{display:grid;place-items:center;height:100%;font:700 64px "Barlow Semi Condensed",sans-serif;color:#fff;background:#2b6cb0}
 .lv-body{display:grid;gap:4px;padding:12px 14px 14px}.lv-body b{font-size:19px}.lv-body span{font-size:14px;color:var(--muted)}
+.lv-body .lv-hid{justify-self:start;font-size:12.5px;font-weight:700;color:#6b4200;background:#fff1cc;border:1px solid #d9a93d;border-radius:6px;padding:2px 8px}
 .lv-body em{font-style:normal;font-weight:700;color:var(--acc);margin-top:4px}
 .lv-card.off{border:2px dashed var(--line);cursor:not-allowed;background:var(--bg)}
 .lv-card.off .lv-img{filter:grayscale(1) brightness(.5)}
@@ -60,6 +61,7 @@ button:disabled{opacity:.45;cursor:default}
 .lvbar button{min-height:38px;padding:4px 12px;background:#fff;color:#14181d;border-color:#fff;font-weight:600}
 .lvbar .who{color:#c7ced6;margin-left:auto}
 .acc-grid td{white-space:normal!important;min-width:170px}
+.acc-grid th{white-space:normal!important;vertical-align:top}.acc-grid .tpl{display:grid;gap:3px;margin-top:6px;font-size:12.5px;font-weight:400;color:var(--muted)}.acc-grid .tpl select{min-height:34px;font-size:14px}
 .acc-cell{display:grid;gap:6px}.acc-cell input{min-height:36px!important;padding:6px 8px!important;font-size:14px!important}
 .tg{min-height:36px;padding:4px 10px;font-weight:700}.tg.on{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.tg.off{color:var(--muted)}
 tr.staff td{background:#fff7e6}
